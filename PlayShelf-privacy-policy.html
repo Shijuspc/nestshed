@@ -1,0 +1,604 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="description"
+        content="Privacy policy for PlayShelf Video &amp; Music Player by NESTSHED.">
+
+  <meta name="theme-color"
+        content="#FFFFFF"
+        media="(prefers-color-scheme: light)">
+
+  <meta name="theme-color"
+        content="#090B10"
+        media="(prefers-color-scheme: dark)">
+
+  <title>Privacy Policy — PlayShelf Video &amp; Music Player</title>
+
+  <link rel="icon"
+        type="image/png"
+        href="assets/playshelf.png">
+
+  <link rel="apple-touch-icon"
+        href="assets/playshelf.png">
+
+  <style>
+    /* Flutter light theme */
+    :root {
+      color-scheme: light dark;
+
+      --seed: #226DF2;
+      --accent: #64A9FF;
+      --primary: #154CC4;
+      --on-primary: #FFFFFF;
+
+      --surface: #FFFFFF;
+      --surface-container: #F3F6FC;
+      --surface-container-high: #E6EBFB;
+
+      --ink: #202124;
+      --muted: #5F6368;
+      --line: #DCE2EF;
+
+      --radius: 18px;
+    }
+
+    /* Flutter dark theme */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --primary: #64A9FF;
+        --on-primary: #020A17;
+
+        --surface: #090B10;
+        --surface-container: #151922;
+        --surface-container-high: #1D2533;
+
+        --ink: #E8ECF5;
+        --muted: #A5ADBD;
+        --line: #2C3545;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--surface);
+      color: var(--ink);
+      font-family: system-ui, -apple-system,
+                   BlinkMacSystemFont, "Segoe UI",
+                   sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main {
+      width: min(880px, calc(100% - 32px));
+      margin: 40px auto;
+      padding: clamp(24px, 5vw, 48px);
+      background: var(--surface-container);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    header {
+      padding-bottom: 24px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* PlayShelf branding */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .brand-logo {
+      display: block;
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .brand-info {
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.4;
+    }
+
+    .brand-publisher {
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+    }
+
+    /* Typography */
+    h1,
+    h2 {
+      line-height: 1.3;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(28px, 5vw, 36px);
+      font-weight: 800;
+      letter-spacing: -1.1px;
+    }
+
+    h2 {
+      margin: 32px 0 10px;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.35px;
+    }
+
+    p,
+    ul {
+      margin: 10px 0;
+    }
+
+    strong {
+      font-weight: 700;
+    }
+
+    .updated {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Links */
+    a {
+      color: var(--primary);
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      overflow-wrap: anywhere;
+    }
+
+    a:hover {
+      opacity: 0.8;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    /* Contact card */
+    .contact-card {
+      padding: 18px 20px;
+      background: var(--surface-container-high);
+      border-radius: 14px;
+    }
+
+    .contact-card p {
+      margin: 0;
+    }
+
+    .contact-name {
+      display: block;
+      margin: 8px 0 4px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 36px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .footer-logo {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      object-fit: cover;
+    }
+
+    .footer-name {
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    ::selection {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Mobile layout */
+    @media (max-width: 520px) {
+      body {
+        font-size: 15px;
+      }
+
+      main {
+        width: calc(100% - 24px);
+        margin: 12px auto;
+        padding: 22px;
+      }
+
+      .brand {
+        gap: 12px;
+        margin-bottom: 22px;
+      }
+
+      .brand-logo {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+      }
+
+      .brand-name {
+        font-size: 16px;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+
+      h2 {
+        font-size: 18px;
+        margin-top: 28px;
+      }
+
+      .contact-card {
+        padding: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<main>
+
+  <!-- Header -->
+  <header>
+
+    <div class="brand">
+
+      <img
+        class="brand-logo"
+        src="assets/playshelf.png"
+        alt="PlayShelf logo"
+        width="56"
+        height="56"
+      >
+
+      <div class="brand-info">
+
+        <div class="brand-name">
+          PlayShelf Video &amp; Music Player
+        </div>
+
+        <div class="brand-publisher">
+          NESTSHED
+        </div>
+
+      </div>
+
+    </div>
+
+    <h1>Privacy Policy</h1>
+
+    <p class="updated">
+      Last updated: December 10, 2026
+    </p>
+
+  </header>
+
+  <!-- Introduction -->
+  <p>
+    This Privacy Policy explains how
+    <strong>NESTSHED</strong>
+    (“we,” “us,” or “our”) handles information when
+    you use PlayShelf Video &amp; Music Player
+    (“PlayShelf” or the “app”).
+  </p>
+
+  <!-- Information -->
+  <section>
+
+    <h2>Information you choose to use in the app</h2>
+
+    <p>
+      PlayShelf is a media player. It accesses media
+      that you select or allow it to find on your
+      device so it can play and organize that media.
+      The app may use the camera to scan a QR code
+      when you choose the scanning feature.
+      Camera access is used for that feature.
+    </p>
+
+    <p>
+      PlayShelf does not require you to create an
+      account. App settings and any optional
+      privacy-vault lock are managed on your device.
+      The app does not send your media library,
+      vault PIN, or biometric information to us.
+    </p>
+
+  </section>
+
+  <!-- Local casting -->
+  <section>
+
+    <h2>Local casting and file sharing</h2>
+
+    <p>
+      If you choose to cast or share a media file
+      with another device on your local Wi-Fi network
+      or hotspot, PlayShelf transfers the selected
+      content between the devices for that action.
+    </p>
+
+    <p>
+      The receiving device may store or play the
+      file according to its own behavior. Do not
+      share content unless you have the right to
+      do so. We do not operate a cloud service for
+      these local transfers.
+    </p>
+
+  </section>
+
+  <!-- Advertising -->
+  <section>
+
+    <h2>Advertising and third-party services</h2>
+
+    <p>
+      The app may display ads using the Google
+      Mobile Ads SDK. In connection with advertising,
+      analytics, and fraud prevention, Google’s SDK
+      may collect and share information such as:
+    </p>
+
+    <ul>
+      <li>IP address.</li>
+
+      <li>
+        App interactions, such as launches, taps,
+        and video views.
+      </li>
+
+      <li>
+        Diagnostic information, such as crash
+        and performance data.
+      </li>
+
+      <li>
+        Device or account identifiers, such as the
+        Android advertising ID and app set ID.
+      </li>
+    </ul>
+
+    <p>
+      Google processes this information under its
+      own privacy terms.
+    </p>
+
+    <p>
+      Learn more about Google’s data practices in
+      the
+      <a
+        href="https://policies.google.com/privacy"
+        target="_blank"
+        rel="noopener noreferrer"
+      >Google Privacy Policy</a>
+      and about ad personalization and controls in
+      <a
+        href="https://myadcenter.google.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >My Ad Center</a>.
+    </p>
+
+    <p>
+      You can also review advertising ID settings
+      on your Android device. The availability of
+      controls may vary by device and region.
+    </p>
+
+  </section>
+
+  <!-- Information usage -->
+  <section>
+
+    <h2>How we use information</h2>
+
+    <p>
+      Information handled on your device is used
+      to provide the app features you request,
+      such as playing selected media, scanning
+      a pairing QR code, and sharing selected
+      content locally.
+    </p>
+
+    <p>
+      The advertising provider uses the information
+      described above to deliver and measure ads,
+      help understand app interactions, and protect
+      its services from fraud or abuse.
+    </p>
+
+  </section>
+
+  <!-- Storage -->
+  <section>
+
+    <h2>Storage and security</h2>
+
+    <p>
+      Media and app settings accessed for local
+      playback or sharing remain on your device
+      unless you choose to send selected content
+      to another device or a third-party service
+      handles information for ads.
+    </p>
+
+    <p>
+      Google states that information collected
+      by its Mobile Ads SDK is encrypted in
+      transit. No method of storage or
+      transmission is completely secure.
+    </p>
+
+  </section>
+
+  <!-- Retention -->
+  <section>
+
+    <h2>Retention and deletion</h2>
+
+    <p>
+      PlayShelf does not maintain an account
+      or a developer-operated cloud profile
+      for you.
+    </p>
+
+    <p>
+      You can remove media and app data using
+      your device’s controls. Information
+      collected by Google’s advertising services
+      is retained and managed under Google’s
+      policies and settings.
+    </p>
+
+  </section>
+
+  <!-- Children -->
+  <section>
+
+    <h2>Children’s privacy</h2>
+
+    <p>
+      PlayShelf is a general-purpose media player
+      and is not designed specifically for children.
+      The advertising services described above
+      may process information when the app is used.
+    </p>
+
+    <p>
+      We do not knowingly solicit personal
+      information from children. If you believe
+      a child has provided personal information
+      to us, contact us using the details below.
+    </p>
+
+  </section>
+
+  <!-- Policy changes -->
+  <section>
+
+    <h2>Changes to this policy</h2>
+
+    <p>
+      We may update this Privacy Policy when the
+      app or its data practices change. We will
+      post the current version at the same policy
+      URL and update the “Last updated” date.
+    </p>
+
+  </section>
+
+  <!-- Contact -->
+  <section>
+
+    <h2>Contact</h2>
+
+    <div class="contact-card">
+
+      <p>
+        For privacy questions, contact:
+      </p>
+
+      <strong class="contact-name">
+        NESTSHED
+      </strong>
+
+      <a href="mailto:support.nestshed@gmail.com">
+        support.nestshed@gmail.com
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- Footer -->
+  <footer>
+
+    <div class="footer-brand">
+
+      <img
+        class="footer-logo"
+        src="assets/playshelf.png"
+        alt=""
+        width="26"
+        height="26"
+      >
+
+      <span class="footer-name">
+        PlayShelf
+      </span>
+
+    </div>
+
+    <p>
+      This policy applies to PlayShelf
+      Video &amp; Music Player.
+    </p>
+
+    <p>
+      &copy; 2026 NESTSHED. All rights reserved.
+    </p>
+
+  </footer>
+
+</main>
+
+</body>
+</html>
