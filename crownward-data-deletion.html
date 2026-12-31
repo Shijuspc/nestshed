@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1933">
+    <title>User Data Deletion | Crownward</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: radial-gradient(ellipse at top,#233e61,#0b1933 48%,#081222);
+        color: #fff1d2;
+        font: 16px/1.75 system-ui,sans-serif;
+      }
+
+      header {
+        text-align: center;
+        padding: 42px 20px 24px;
+        border-bottom: 1px solid #785b35;
+      }
+
+      header img {
+        width: 180px;
+        max-height: 150px;
+        object-fit: contain;
+      }
+
+      header svg {
+        width: 76px;
+        height: 64px;
+      }
+
+      h1,h2,.brand {
+        font-family: Georgia,serif;
+        color: #ffe59d;
+      }
+
+      .brand {
+        font-size: 32px;
+        letter-spacing: 4px;
+        font-weight: bold;
+      }
+
+      header p,footer,.muted {
+        color: #afc1dd;
+      }
+
+      nav {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 22px;
+      }
+
+      a {
+        color: #ffe59d;
+        overflow-wrap: anywhere;
+      }
+
+      nav a {
+        border: 1px solid #b57a3d;
+        border-radius: 24px;
+        padding: 8px 18px;
+        text-decoration: none;
+      }
+
+      nav a[aria-current=page] {
+        background: #ffe59d;
+        color: #321900;
+        font-weight: bold;
+      }
+
+      main {
+        max-width: 850px;
+        margin: 28px auto;
+        padding: 0 16px;
+      }
+
+      article {
+        background: #101f38;
+        border: 1px solid #785b35;
+        border-radius: 22px;
+        padding: clamp(20px,5vw,48px);
+        box-shadow: 0 16px 48px #0005;
+      }
+
+      h1 {
+        font-size: clamp(30px,6vw,44px);
+        line-height: 1.2;
+        margin: 0;
+      }
+
+      h2 {
+        font-size: 23px;
+        margin-top: 32px;
+        border-top: 1px solid #314668;
+        padding-top: 20px;
+        line-height: 1.3;
+      }
+
+      p {
+        margin: 12px 0;
+      }
+
+      li {
+        margin: 7px 0;
+      }
+
+      footer {
+        text-align: center;
+        padding: 20px 16px 40px;
+        font-size: 14px;
+      }
+
+      a:focus-visible {
+        outline: 3px solid #ffe59d;
+        outline-offset: 4px;
+      }
+
+      @media print {
+        body,article {
+          background: white;
+          color: black;
+        }
+        h1,h2,.brand,a {
+          color: black;
+        }
+        nav {
+          display: none;
+        }
+      }
+
+      .intro {
+        margin: 16px 0 24px;
+        color: #afc1dd;
+      }
+
+      form {
+        display: grid;
+        gap: 20px;
+        margin: 24px 0;
+      }
+
+      .field {
+        display: grid;
+        gap: 8px;
+      }
+
+      label {
+        font-weight: 650;
+        color: #ffe59d;
+      }
+
+      input, select, textarea {
+        width: 100%;
+        background: #0b1933;
+        color: #fff1d2;
+        border: 1px solid #785b35;
+        border-radius: 10px;
+        font: inherit;
+        padding: 12px 14px;
+        color-scheme: dark;
+      }
+
+      input::placeholder, textarea::placeholder {
+        color: #afc1dd;
+        opacity: .8;
+      }
+
+      input:focus, select:focus, textarea:focus, button:focus-visible {
+        outline: 2px solid #ffe59d;
+        outline-offset: 3px;
+      }
+
+      textarea {
+        resize: vertical;
+        min-height: 120px;
+      }
+
+      .actions {
+        display: grid;
+        gap: 10px;
+      }
+
+      button {
+        cursor: pointer;
+        border: 1px solid #b57a3d;
+        border-radius: 12px;
+        padding: 13px 18px;
+        background: #ffe59d;
+        color: #321900;
+        font: inherit;
+        font-weight: 700;
+      }
+
+      button:hover {
+        background: #ffebb5;
+      }
+
+      .hint {
+        color: #afc1dd;
+        font-size: 14px;
+        margin: 0;
+      }
+
+      .email-address {
+        overflow-wrap: anywhere;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <img src="assets/lobby/crownward.png" alt="Crownward logo" onerror="this.hidden=true;document.getElementById('fallback').hidden=false">
+      <div id="fallback" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 80" role="img" aria-label="Crownward placeholder crown">
+          <defs>
+            <linearGradient id="gold" x2="0" y2="1">
+              <stop stop-color="#ffe59d"/>
+              <stop offset="1" stop-color="#b57a3d"/>
+            </linearGradient>
+          </defs>
+          <path d="M12 22L32 39 50 10 68 39 88 22 78 63H22Z" fill="url(#gold)" stroke="#ffe59d" stroke-width="2"/>
+          <path d="M23 69H77" stroke="#ffe59d" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="50" cy="9" r="5" fill="#ffe59d"/>
+          <circle cx="12" cy="20" r="5" fill="#ffe59d"/>
+          <circle cx="88" cy="20" r="5" fill="#ffe59d"/>
+        </svg>
+      </div>
+      <div class="brand">
+        CROWNWARD
+      </div>
+      <p>Royal board game · Legal information</p>
+      <!-- <nav aria-label="Legal pages">
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
+        <a href="data-deletion.html" aria-current="page">Data Deletion</a>
+      </nav> -->
+    </header>
+
+    <main>
+      <article>
+        <h1>User Data Deletion</h1>
+        <p class="intro">
+          Request deletion of your Crownward account or personal data.
+          Complete the form below to prepare an email to our support team.
+        </p>
+
+        <form id="deletion-form">
+          <div class="field">
+            <label for="account">Registered email or Player ID</label>
+            <input
+              id="account"
+              name="account"
+              type="text"
+              placeholder="Enter your registered email or Player ID"
+              maxlength="160"
+              autocomplete="off"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="subject">Subject</label>
+            <select id="subject" name="subject" required>
+              <option value="Crownward Account Deletion">Delete my account and personal data</option>
+              <option value="Crownward Facebook Data Deletion">Delete my Facebook login data</option>
+              <option value="Crownward Personal Data Deletion">Delete specific personal data</option>
+              <option value="Crownward Data Deletion Status">Check my deletion request status</option>
+              <option value="Crownward Other Data Deletion Request">Other data deletion request</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="reason">Reason (optional)</label>
+            <select id="reason" name="reason">
+              <option value="">Select a reason</option>
+              <option value="I no longer use Crownward">I no longer use Crownward</option>
+              <option value="Privacy concerns">Privacy concerns</option>
+              <option value="Account or login issue">Account or login issue</option>
+              <option value="I want to remove Facebook login data">I want to remove Facebook login data</option>
+              <option value="Other">Other</option>
+              <option value="Prefer not to say">Prefer not to say</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="description">Description (optional)</label>
+            <textarea
+              id="description"
+              name="description"
+              maxlength="1500"
+              placeholder="Describe what you would like us to delete or any relevant details."
+              rows="5"
+            ></textarea>
+            <p class="hint">Do not include passwords, access tokens or payment card details.</p>
+          </div>
+
+          <div class="actions">
+            <button type="submit">Open Gmail to send request</button>
+            <p class="hint">Gmail will open with your request filled in. Review it and press Send in Gmail to submit your request.</p>
+          </div>
+        </form>
+
+        <h2>What happens next?</h2>
+        <p>
+          Our support team may verify your identity before processing
+          your deletion request. Some records may be retained where necessary
+          to comply with applicable legal obligations.
+        </p>
+        <p>
+          You can also send your request directly to
+          <a class="email-address" href="mailto:support.nestshed@gmail.com?subject=Crownward%20Account%20Deletion">support.nestshed@gmail.com</a>.
+          Removing Crownward from Facebook alone does not delete data already held by Crownward.
+        </p>
+
+        <noscript>
+          <p>JavaScript is disabled. Please use the support email link above to submit your request.</p>
+        </noscript>
+      </article>
+    </main>
+
+    <footer>
+      Crownward · <a href="crownward-privacy-policy.html">Privacy</a> ·
+      <a href="crownward-terms-and-conditions.html">Terms</a> ·
+      <a href="crownward-data-deletion.html">Data Deletion</a>
+    </footer>
+
+    <script>
+      const form = document.getElementById("deletion-form");
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const account = document.getElementById("account").value.trim();
+        const subject = document.getElementById("subject").value;
+        const reason = document.getElementById("reason").value;
+        const description = document.getElementById("description").value.trim();
+
+        if (!account) {
+          document.getElementById("account").focus();
+          return;
+        }
+
+        const body = [
+          "Hello Crownward Support,",
+          "",
+          "I would like to submit a data deletion request.",
+          "",
+          "Registered email or Player ID: " + account,
+          "Request type: " + subject,
+          "Reason: " + (reason || "Not provided"),
+          "Description: " + (description || "Not provided"),
+          "",
+          "Please let me know if you need any information to verify my request.",
+          "",
+          "Thank you."
+        ].join("\n");
+
+        const gmail = new URL("https://mail.google.com/mail/");
+        gmail.searchParams.set("view", "cm");
+        gmail.searchParams.set("fs", "1");
+        gmail.searchParams.set("to", "support.nestshed@gmail.com");
+        gmail.searchParams.set("su", subject);
+        gmail.searchParams.set("body", body);
+
+        window.location.assign(gmail.toString());
+      });
+    </script>
+  </body>
+</html>
